@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيقات مفيدة للطلاب الجامعيين</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --study-color: #3498db;
+            --organization-color: #2ecc71;
+            --productivity-color: #9b59b6;
+            --reference-color: #e67e22;
+            --communication-color: #e74c3c;
+            --language-color: #1abc9c;
+            --design-color: #d35400;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .search-container {
+            margin: 1.5rem auto;
+            max-width: 600px;
+            position: relative;
+        }
+        
+        #search {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 1.5rem 0;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .filter-btn[data-filter="all"]:hover, 
+        .filter-btn[data-filter="all"].active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .filter-btn[data-filter="دراسي"]:hover, 
+        .filter-btn[data-filter="دراسي"].active {
+            background: var(--study-color);
+        }
+        
+        .filter-btn[data-filter="تنظيمي"]:hover, 
+        .filter-btn[data-filter="تنظيمي"].active {
+            background: var(--organization-color);
+        }
+        
+        .filter-btn[data-filter="إنتاجية"]:hover, 
+        .filter-btn[data-filter="إنتاجية"].active {
+            background: var(--productivity-color);
+        }
+        
+        .filter-btn[data-filter="مراجع"]:hover, 
+        .filter-btn[data-filter="مراجع"].active {
+            background: var(--reference-color);
+        }
+        
+        .filter-btn[data-filter="تواصل"]:hover, 
+        .filter-btn[data-filter="تواصل"].active {
+            background: var(--communication-color);
+        }
+        
+        .filter-btn[data-filter="لغة"]:hover, 
+        .filter-btn[data-filter="لغة"].active {
+            background: var(--language-color);
+        }
+        
+        .filter-btn[data-filter="تصميم"]:hover, 
+        .filter-btn[data-filter="تصميم"].active {
+            background: var(--design-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+        
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .app-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .app-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .app-image {
+            height: 200px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f2f5;
+            position: relative;
+        }
+        
+        .app-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .app-card:hover .app-image img {
+            transform: scale(1.08);
+        }
+        
+        .app-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        
+        .app-title {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: var(--dark-color);
+        }
+        
+        .app-description {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .app-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .app-category {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .category-studies {
+            background: var(--study-color);
+        }
+        
+        .category-organization {
+            background: var(--organization-color);
+        }
+        
+        .category-productivity {
+            background: var(--productivity-color);
+        }
+        
+        .category-reference {
+            background: var(--reference-color);
+        }
+        
+        .category-communication {
+            background: var(--communication-color);
+        }
+        
+        .category-language {
+            background: var(--language-color);
+        }
+        
+        .category-design {
+            background: var(--design-color);
+        }
+        
+        .app-rating {
+            color: #f39c12;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .download-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .download-btn {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .ios-btn {
+            background: #000;
+            color: white;
+        }
+        
+        .android-btn {
+            background: #3DDC84;
+            color: #000;
+        }
+        
+        .download-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .app-count {
+            background: white;
+            color: var(--dark-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        
+        @media (max-width: 768px) {
+            .apps-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .download-buttons {
+                flex-direction: column;
+            }
+            
+            .filter-btn {
+                padding: 10px 18px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>تطبيقات مفيدة للطلاب الجامعيين</h1>
+            <p class="subtitle">اكتشف مجموعة متنوعة من التطبيقات التي ستساعدك في رحلتك الجامعية من تنظيم الوقت إلى البحث العلمي</p>
+            
+            <div class="search-container">
+                <input type="text" id="search" placeholder="ابحث عن تطبيق...">
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-th"></i> الكل
+                </button>
+                <button class="filter-btn" data-filter="دراسي">
+                    <i class="fas fa-book"></i> دراسي
+                </button>
+                <button class="filter-btn" data-filter="تنظيمي">
+                    <i class="fas fa-tasks"></i> تنظيمي
+                </button>
+                <button class="filter-btn" data-filter="إنتاجية">
+                    <i class="fas fa-chart-line"></i> إنتاجية
+                </button>
+                <button class="filter-btn" data-filter="مراجع">
+                    <i class="fas fa-book-open"></i> مراجع
+                </button>
+                <button class="filter-btn" data-filter="تواصل">
+                    <i class="fas fa-comments"></i> تواصل
+                </button>
+                <button class="filter-btn" data-filter="لغة">
+                    <i class="fas fa-language"></i> لغة
+                </button>
+                <button class="filter-btn" data-filter="تصميم">
+                    <i class="fas fa-paint-brush"></i> تصميم
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="apps-grid" id="apps-container">
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div ></div> </div>
+        </div>
+    </footer>
+
+    <script>
+        const apps = [
+            {
+                id: 1,
+                name: "Notion",
+                description: "أداة متكاملة لتدوين الملاحظات، إدارة المهام، قواعد البيانات، والمشاريع التعاونية.",
+                category: "تنظيمي",
+                rating: 4.8,
+                image: "Notion.png",
+                iosLink: "https://apps.apple.com/app/notion-notes-projects-docs/id1232780281",
+                androidLink: "https://play.google.com/store/apps/details?id=notion.id"
+            },
+            {
+                id: 2,
+                name: "Evernote",
+                description: "تطبيق لتدوين الملاحظات وتنظيمها بمختلف الأشكال (نص، صورة، صوت).",
+                category: "تنظيمي",
+                rating: 4.5,
+                image: "Evernote.png",
+                iosLink: "https://apps.apple.com/app/evernote/id281796108",
+                androidLink: "https://play.google.com/store/apps/details?id=com.evernote"
+            },
+            {
+                id: 3,
+                name: "OneNote",
+                description: "دفتر ملاحظات رقمي من Microsoft يمكنك من تنظيم ملاحظاتك ومحاضراتك بشكل فعال.",
+                category: "تنظيمي",
+                rating: 4.4,
+                image: "OneNote.png",
+                iosLink: "https://apps.apple.com/app/microsoft-onenote/id410395246",
+                androidLink: "https://play.google.com/store/apps/details?id=com.microsoft.office.onenote"
+            },
+            {
+                id: 4,
+                name: "Google Keep",
+                description: "تطبيق بسيط وسريع لتدوين الملاحظات وإنشاء القوائم مع مزامنة فورية.",
+                category: "تنظيمي",
+                rating: 4.3,
+                image: "Google Keep.png",
+                iosLink: "https://apps.apple.com/app/google-keep-notes-and-lists/id1029207872",
+                androidLink: "https://play.google.com/store/apps/details?id=com.google.android.keep"
+            },
+            {
+                id: 5,
+                name: "Obsidian",
+                description: "أداة لتدوين الملاحظات تعتمد على الربط بين الأفكار والمعرفة بطريقة فعالة.",
+                category: "تنظيمي",
+                rating: 4.6,
+                image: "Obsidian.png",
+                iosLink: "https://apps.apple.com/app/obsidian-connected-notes/id1557175442",
+                androidLink: "https://play.google.com/store/apps/details?id=md.obsidian"
+            },
+            {
+                id: 6,
+                name: "Noteful",
+                description: "تطبيق لتدوين الملاحظات يدعم الكتابة اليدوية والتسجيلات الصوتية والمزيد.",
+                category: "تنظيمي",
+                rating: 4.7,
+                image: "Noteful.jpeg",
+                iosLink: "https://apps.apple.com/app/noteful-pdf-annotation/id1438986745",
+                androidLink: "https://play.google.com/store/apps/details?id=com.noteful.app"
+            },
+            {
+                id: 7,
+                name: "Google Drive",
+                description: "خدمة تخزين سحابي تتيح لك حفظ ومشاركة الملفات والوصول إليها من أي جهاز.",
+                category: "تنظيمي",
+                rating: 4.8,
+                image: "Google Drive.png",
+                iosLink: "https://apps.apple.com/app/google-drive/id507874739",
+                androidLink: "https://play.google.com/store/apps/details?id=com.google.android.apps.docs"
+            },
+            {
+                id: 8,
+                name: "Khan Academy",
+                description: "آلاف الدروس المجانية في مختلف المجالات التعليمية مع تمارين تفاعلية.",
+                category: "دراسي",
+                rating: 4.7,
+                image: "Khan Academy .png",
+                iosLink: "https://apps.apple.com/app/khan-academy/id469863705",
+                androidLink: "https://play.google.com/store/apps/details?id=org.khanacademy.android"
+            },
+            {
+                id: 9,
+                name: "Quizlet",
+                description: "إنشاء بطاقات تعليمية رقمية واختبار yourself على مختلف المواد الدراسية.",
+                category: "دراسي",
+                rating: 4.6,
+                image: "Quizlet.png",
+                iosLink: "https://apps.apple.com/app/quizlet-learn-with-flashcards/id546473125",
+                androidLink: "https://play.google.com/store/apps/details?id=com.quizlet.quizletandroid"
+            },
+            {
+                id: 10,
+                name: "Wolfram Alpha",
+                description: "محرك إجابات حسابية وعلمية قوي يساعد في حل المسائل المعقدة.",
+                category: "مراجع",
+                rating: 4.7,
+                image: "Wolfram Alpha.jpeg",
+                iosLink: "https://apps.apple.com/app/wolframalpha/id334989259",
+                androidLink: "https://play.google.com/store/apps/details?id=com.wolfram.android.alpha"
+            },
+            {
+                id: 11,
+                name: "Google Scholar",
+                description: "بحث أكاديمي متقدم عن الأوراق العلمية والمراجع في مختلف التخصصات.",
+                category: "مراجع",
+                rating: 4.5,
+                image: "Google Scholar.png",
+                iosLink: "https://apps.apple.com/app/google-scholar/id1288943478",
+                androidLink: "https://play.google.com/store/apps/details?id=com.google.android.apps.scholar"
+            },
+            {
+                id: 12,
+                name: "Forest",
+                description: "يساعدك على التركيز وتقليل إلهاء الهاتف خلال فترات المذاكرة.",
+                category: "إنتاجية",
+                rating: 4.3,
+                image: "Forest.png",
+                iosLink: "https://apps.apple.com/app/forest-stay-focused/id866450515",
+                androidLink: "https://play.google.com/store/apps/details?id=cc.forestapp"
+            },
+            {
+                id: 13,
+                name: "Trello",
+                description: "أداة لإدارة المشاريع والمهام بشكل مرئي باستخدام لوحات وقوائم وبطاقات.",
+                category: "تنظيمي",
+                rating: 4.5,
+                image: "Trello.png",
+                iosLink: "https://apps.apple.com/app/trello-organize-anything/id461504587",
+                androidLink: "https://play.google.com/store/apps/details?id=com.trello"
+            },
+            {
+                id: 14,
+                name: "Microsoft Teams",
+                description: "منصة للتعاون والعمل الجماعي ومشاركة الملفات وإجراء المحادثات.",
+                category: "تواصل",
+                rating: 4.3,
+                image: "Microsoft Teams.jpeg",
+                iosLink: "https://apps.apple.com/app/microsoft-teams/id1113153706",
+                androidLink: "https://play.google.com/store/apps/details?id=com.microsoft.teams"
+            },
+            {
+                id: 15,
+                name: "Zoom",
+                description: "تطبيق لعقد الاجتماعات والمحاضرات عبر الفيديو بميزات متقدمة.",
+                category: "تواصل",
+                rating: 4.4,
+                image: "zoom.png",
+                iosLink: "https://apps.apple.com/app/zoom-cloud-meetings/id546505307",
+                androidLink: "https://play.google.com/store/apps/details?id=us.zoom.videomeetings"
+            },
+            {
+                id: 16,
+                name: "Google Translate",
+                description: "ترجمة نصوص وصوت وكاميرا بين أكثر من 100 لغة مختلفة.",
+                category: "لغة",
+                rating: 4.6,
+                image: "images.jpeg",
+                iosLink: "https://apps.apple.com/app/google-translate/id414706506",
+                androidLink: "https://play.google.com/store/apps/details?id=com.google.android.apps.translate"
+            },
+            {
+                id: 17,
+                name: "Alarmy",
+                description: "منبه يتطلب إكمال مهام معينة لإيقافه، مما يساعد على الاستيقاظ بشكل فعال.",
+                category: "إنتاجية",
+                rating: 4.4,
+                image: "Alarmy.jpeg",
+                iosLink: "https://apps.apple.com/app/alarmy-sleep-if-you-can/id496045563",
+                androidLink: "https://play.google.com/store/apps/details?id=droom.sleepIfUCan"
+            },
+            {
+                id: 18,
+                name: "Duolingo",
+                description: "تعلم لغات جديدة بطريقة ممتعة وشبيهة بالألعاب مع دروس يومية قصيرة.",
+                category: "لغة",
+                rating: 4.7,
+                image: "Duolingo.png",
+                iosLink: "https://apps.apple.com/app/duolingo-language-lessons/id570060128",
+                androidLink: "https://play.google.com/store/apps/details?id=com.duolingo"
+            },
+            {
+                id: 19,
+                name: "Google Docs",
+                description: "معالج نصوص عبر الإنترنت يتيح إنشاء وتحرير المستندات ومشاركتها مع الآخرين.",
+                category: "إنتاجية",
+                rating: 4.7,
+                image: "Google Docs.png",
+                iosLink: "https://apps.apple.com/app/google-docs/id842842640",
+                androidLink: "https://play.google.com/store/apps/details?id=com.google.android.apps.docs"
+            },
+            {
+                id: 20,
+                name: "Canva",
+                description: "منصة تصميم جرافيكي تتيح إنشاء عروض تقديمية، ملصقات، مستندات وغيرها.",
+                category: "تصميم",
+                rating: 4.8,
+                image: "canva.jpeg",
+                iosLink: "https://apps.apple.com/app/canva-graphic-design-video/id897446215",
+                androidLink: "https://play.google.com/store/apps/details?id=com.canva.editor"
+            },
+            {
+                id: 21,
+                name: "Microsoft Word",
+                description: "تطبيق معالجة نصوص متقدم من Microsoft لإنشاء وتحرير المستندات.",
+                category: "إنتاجية",
+                rating: 4.6,
+                image: "Microsoft Word.jpeg",
+                iosLink: "https://apps.apple.com/app/microsoft-word/id586447913",
+                androidLink: "https://play.google.com/store/apps/details?id=com.microsoft.office.word"
+            },
+            {
+                id: 22,
+                name: "Microsoft PowerPoint",
+                description: "تطبيق العروض التقديمية من Microsoft لإنشاء عروض شرائح احترافية.",
+                category: "إنتاجية",
+                rating: 4.6,
+                image: "PowerPoint.jpeg",
+                iosLink: "https://apps.apple.com/app/microsoft-powerpoint/id586449534",
+                androidLink: "https://play.google.com/store/apps/details?id=com.microsoft.office.powerpoint"
+            }
+        ];
+
+        function displayApps(appsArray) {
+            const appsContainer = document.getElementById('apps-container');
+            appsContainer.innerHTML = '';
+            
+            
+            appsArray.forEach(app => {
+                const appCard = document.createElement('div');
+                appCard.className = 'app-card';
+                
+                let categoryClass = '';
+                if (app.category === "دراسي") categoryClass = "category-studies";
+                else if (app.category === "تنظيمي") categoryClass = "category-organization";
+                else if (app.category === "إنتاجية") categoryClass = "category-productivity";
+                else if (app.category === "مراجع") categoryClass = "category-reference";
+                else if (app.category === "تواصل") categoryClass = "category-communication";
+                else if (app.category === "لغة") categoryClass = "category-language";
+                else if (app.category === "تصميم") categoryClass = "category-design";
+                
+                appCard.innerHTML = `
+                    <div class="app-image">
+                        <img src="${app.image}" alt="${app.name}">
+                    </div>
+                    <div class="app-content">
+                        <h3 class="app-title">${app.name}</h3>
+                        <p class="app-description">${app.description}</p>
+                        <div class="app-meta">
+                            <span class="app-category ${categoryClass}">${app.category}</span>
+                            <span class="app-rating">${app.rating} <i class="fas fa-star"></i></span>
+                        </div>
+                        <div class="download-buttons">
+                            <a href="${app.iosLink}" target="_blank" class="download-btn ios-btn">
+                                <i class="fab fa-apple"></i> iOS
+                            </a>
+                            <a href="${app.androidLink}" target="_blank" class="download-btn android-btn">
+                                <i class="fab fa-android"></i> Android
+                            </a>
+                        </div>
+                    </div>
+                `;
+                
+                appsContainer.appendChild(appCard);
+            });
+        }
+        
+        function setupFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    const filter = button.getAttribute('data-filter');
+                    
+                    if (filter === 'all') {
+                        displayApps(apps);
+                    } else {
+                        const filteredApps = apps.filter(app => app.category === filter);
+                        displayApps(filteredApps);
+                    }
+                });
+            });
+        }
+        
+        function setupSearch() {
+            const searchInput = document.getElementById('search');
+            
+            searchInput.addEventListener('input', () => {
+                const searchTerm = searchInput.value.toLowerCase();
+                
+                const filteredApps = apps.filter(app => 
+                    app.name.toLowerCase().includes(searchTerm) || 
+                    app.description.toLowerCase().includes(searchTerm) ||
+                    app.category.toLowerCase().includes(searchTerm)
+                );
+                
+                displayApps(filteredApps);
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            displayApps(apps);
+            setupFilters();
+            setupSearch();
+        });
+    </script>
+</body>
+</html>
